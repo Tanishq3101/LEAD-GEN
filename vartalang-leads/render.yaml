@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: vartalang-leads
+    runtime: python
+    plan: starter
+    buildCommand: "true"
+    startCommand: "python app.py serve"
+    healthCheckPath: /health
+    disk:
+      name: leads-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /data/leads.db
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: WA_VERIFY_TOKEN
+        sync: false
+      - key: WA_APP_SECRET
+        sync: false
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_ID
+        sync: false
+      - key: WA_API_VERSION
+        sync: false
